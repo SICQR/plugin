@@ -1,0 +1,480 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Plugin Container */
+.plugin-container {
+    background: linear-gradient(145deg, #2a2a3e, #1e1e32);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    max-width: 900px;
+    width: 100%;
+}
+
+.plugin-title {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Audio Section */
+.audio-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+#audioFile {
+    background: #3a3a4e;
+    border: 2px solid #4a4a5e;
+    border-radius: 8px;
+    padding: 10px;
+    color: #ffffff;
+}
+
+button {
+    background: linear-gradient(145deg, #4ecdc4, #44a08d);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(78, 205, 196, 0.4);
+}
+
+button:disabled {
+    background: #555;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Waveform Display */
+.waveform-container {
+    background: #1a1a2e;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 2px solid #3a3a4e;
+}
+
+#waveformCanvas {
+    width: 100%;
+    height: 200px;
+    border-radius: 8px;
+    background: radial-gradient(circle at center, #2a2a3e, #1a1a2e);
+}
+
+/* Controls Container */
+.controls-container {
+    margin-bottom: 30px;
+}
+
+.control-group {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Knob Styling */
+.knob-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.knob-container label {
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #b0b0b0;
+}
+
+.knob {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #3a3a4e, #2a2a3e);
+    border: 3px solid #4a4a5e;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.1),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+        0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.knob::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(var(--rotation, 0deg));
+    width: 4px;
+    height: 25px;
+    background: linear-gradient(to bottom, #ff6b6b, #ff8e8e);
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.6);
+    transform-origin: 50% 35px;
+    transition: transform 0.1s ease;
+}
+
+.knob:hover {
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.15),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.4),
+        0 6px 12px rgba(0, 0, 0, 0.3);
+    border-color: #5a5a6e;
+}
+
+.knob.active {
+    border-color: #ff6b6b;
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(255, 107, 107, 0.4);
+}
+
+.value-display {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #4ecdc4;
+    font-weight: bold;
+    background: rgba(78, 205, 196, 0.1);
+    padding: 5px 10px;
+    border-radius: 15px;
+    border: 1px solid rgba(78, 205, 196, 0.3);
+}
+
+/* Presets Section */
+.presets-container {
+    text-align: center;
+}
+
+.presets-container h3 {
+    margin-bottom: 20px;
+    color: #b0b0b0;
+}
+
+.preset-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.preset-btn {
+    background: linear-gradient(145deg, #5a5a6e, #4a4a5e);
+    border: 2px solid #6a6a7e;
+    padding: 10px 20px;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+}
+
+.preset-btn:hover {
+    background: linear-gradient(145deg, #6a6a7e, #5a5a6e);
+    border-color: #ff6b6b;
+    box-shadow: 0 0 15px rgba(255, 107, 107, 0.3);
+}
+
+.preset-btn.active {
+    background: linear-gradient(145deg, #ff6b6b, #ff5555);
+    border-color: #ff8888;
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .plugin-container {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    .control-group {
+        gap: 20px;
+    }
+    
+    .knob {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .preset-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .preset-btn {
+        width: 200px;
+    }
+}
+
+/* Animation for active elements */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.knob.processing {
+    animation: pulse 1s infinite;
+}
+
+/* Waveform animation styles */
+.waveform-active {
+    box-shadow: 0 0 20px rgba(78, 205, 196, 0.4);
+    border-color: #4ecdc4;
+}
+
+/* Notification Styles */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    z-index: 1000;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    max-width: 300px;
+    word-wrap: break-word;
+}
+
+.notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.notification-success {
+    background: linear-gradient(145deg, #4ecdc4, #44a08d);
+    border-left: 4px solid #2ecc71;
+}
+
+.notification-error {
+    background: linear-gradient(145deg, #ff6b6b, #e74c3c);
+    border-left: 4px solid #c0392b;
+}
+
+.notification-info {
+    background: linear-gradient(145deg, #45b7d1, #3498db);
+    border-left: 4px solid #2980b9;
+}
+
+/* Preset Tooltip */
+.preset-tooltip {
+    position: absolute;
+    background: rgba(42, 42, 62, 0.95);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #4a4a5e;
+    z-index: 1000;
+    font-size: 0.9em;
+    line-height: 1.4;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    max-width: 250px;
+    display: none;
+}
+
+/* Preset Notification */
+.preset-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(78, 205, 196, 0.9);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    z-index: 1001;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    display: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Custom Preset Styles */
+.custom-preset {
+    background: linear-gradient(145deg, #6a4c93, #5a3e7c);
+    border-color: #7a5ca3;
+}
+
+.custom-preset:hover {
+    background: linear-gradient(145deg, #7a5ca3, #6a4c93);
+    border-color: #8a6cb3;
+}
+
+/* Save Preset Button */
+.save-preset {
+    background: linear-gradient(145deg, #ff9500, #ff8c00);
+    border-color: #ffa500;
+}
+
+.save-preset:hover {
+    background: linear-gradient(145deg, #ffa500, #ff9500);
+    border-color: #ffb500;
+}
+
+/* Loading State */
+.plugin-container.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.plugin-container.loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(26, 26, 46, 0.8);
+    z-index: 100;
+    border-radius: 20px;
+}
+
+.plugin-container.loading::after {
+    content: 'Loading...';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #4ecdc4;
+    font-size: 1.2em;
+    font-weight: bold;
+    z-index: 101;
+    animation: pulse 1.5s infinite;
+}
+
+/* Drag and Drop Styles */
+.plugin-container.drag-over {
+    border: 3px dashed #4ecdc4;
+    background: rgba(78, 205, 196, 0.1);
+    transform: scale(1.02);
+    transition: all 0.3s ease;
+}
+
+.plugin-container.drag-over::before {
+    content: 'Drop audio file here';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #4ecdc4;
+    font-size: 1.5em;
+    font-weight: bold;
+    z-index: 200;
+    background: rgba(26, 26, 46, 0.9);
+    padding: 20px 40px;
+    border-radius: 15px;
+    border: 2px solid #4ecdc4;
+}
+
+/* Enhanced Knob Rotation */
+.knob {
+    transform-origin: center center;
+}
+
+.knob::before {
+    transform-origin: 50% 35px; /* Distance from knob center to indicator */
+    transition: transform 0.1s ease;
+}
+
+/* Improved File Input Styling */
+#audioFile {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#audioFile:hover {
+    border-color: #4ecdc4;
+    box-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+}
+
+#audioFile::file-selector-button {
+    background: linear-gradient(145deg, #4ecdc4, #44a08d);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#audioFile::file-selector-button:hover {
+    background: linear-gradient(145deg, #5eddd4, #54b09d);
+    transform: translateY(-1px);
+}
+
+/* Audio Section Enhancement */
+.audio-section {
+    background: rgba(42, 42, 62, 0.5);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #4a4a5e;
+}
+
+/* Better Button States */
+button:active {
+    transform: translateY(1px);
+}
+
+button.processing {
+    animation: pulse 0.6s ease-in-out;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a2e;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4a4a5e;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5a5a6e;
+}
