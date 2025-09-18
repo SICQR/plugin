@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse Reverb Plugin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="plugin-container">
+        <h1 class="plugin-title">Reverse Reverb</h1>
+        
+        <!-- Audio Input -->
+        <div class="audio-section">
+            <input type="file" id="audioFile" accept="audio/*" />
+            <button id="playBtn" disabled>Play</button>
+            <button id="stopBtn" disabled>Stop</button>
+        </div>
+
+        <!-- Waveform Display -->
+        <div class="waveform-container">
+            <canvas id="waveformCanvas" width="800" height="200"></canvas>
+        </div>
+
+        <!-- Controls Section -->
+        <div class="controls-container">
+            <!-- Reverse Reverb Parameters -->
+            <div class="control-group">
+                <div class="knob-container">
+                    <label for="roomSize">Room Size</label>
+                    <div class="knob" id="roomSizeKnob" data-param="roomSize"></div>
+                    <span class="value-display" id="roomSizeValue">0.5</span>
+                </div>
+                
+                <div class="knob-container">
+                    <label for="decayTime">Decay Time</label>
+                    <div class="knob" id="decayTimeKnob" data-param="decayTime"></div>
+                    <span class="value-display" id="decayTimeValue">2.0</span>
+                </div>
+                
+                <div class="knob-container">
+                    <label for="wetLevel">Wet Level</label>
+                    <div class="knob" id="wetLevelKnob" data-param="wetLevel"></div>
+                    <span class="value-display" id="wetLevelValue">0.3</span>
+                </div>
+                
+                <div class="knob-container">
+                    <label for="dryLevel">Dry Level</label>
+                    <div class="knob" id="dryLevelKnob" data-param="dryLevel"></div>
+                    <span class="value-display" id="dryLevelValue">0.7</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Presets Section -->
+        <div class="presets-container">
+            <h3>Presets</h3>
+            <div class="preset-buttons">
+                <button class="preset-btn" data-preset="hall">Concert Hall</button>
+                <button class="preset-btn" data-preset="cathedral">Cathedral</button>
+                <button class="preset-btn" data-preset="room">Small Room</button>
+                <button class="preset-btn" data-preset="plate">Plate Reverb</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/audioEngine.js"></script>
+    <script src="js/knobController.js"></script>
+    <script src="js/waveformDisplay.js"></script>
+    <script src="js/presetManager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

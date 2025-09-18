@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Audio Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .controls {
+            margin: 20px 0;
+        }
+        button {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #44a08d;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Audio Generator</h1>
+    <p>Generate test audio files to use with the Reverse Reverb Plugin</p>
+    
+    <div class="controls">
+        <button onclick="generateTone(440, 3)">Generate A4 Tone (3 seconds)</button>
+        <button onclick="generateChord(2)">Generate Chord (2 seconds)</button>
+        <button onclick="generateNoise(1)">Generate White Noise (1 second)</button>
+    </div>
+    
+    <div id="downloads"></div>
+    
+    <script>
+        function createAudioBuffer(sampleRate, duration) {
+            const length = sampleRate * duration;
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            return audioContext.createBuffer(2, length, sampleRate);
+        }
+        
+        function generateTone(frequency, duration) {
+            const sampleRate = 44100;
+            const buffer = createAudioBuffer(sampleRate, duration);
+            
+            for (let channel = 0; channel < 2; channel++) {
+                const data = buffer.getChannelData(channel);
+                for (let i = 0; i < data.length; i++) {
+                    const t = i / sampleRate;
+                    data[i] = Math.sin(2 * Math.PI * frequency * t) * 0.3 * 
+                             Math.exp(-t * 0.5); // Decay envelope
+                }
+            }
+            
+            downloadAudioBuffer(buffer, `tone_${frequency}hz_${duration}s.wav`);
+        }
+        
+        function generateChord(duration) {
+            const sampleRate = 44100;
+            const buffer = createAudioBuffer(sampleRate, duration);
+            const frequencies = [261.63, 329.63, 392.00]; // C major chord
+            
+            for (let channel = 0; channel < 2; channel++) {
+                const data = buffer.getChannelData(channel);
+                for (let i = 0; i < data.length; i++) {
+                    const t = i / sampleRate;
+                    let sample = 0;
+                    frequencies.forEach(freq => {
+                        sample += Math.sin(2 * Math.PI * freq * t) * 0.1;
+                    });
+                    data[i] = sample * Math.exp(-t * 0.3);
+                }
+            }
+            
+            downloadAudioBuffer(buffer, `chord_${duration}s.wav`);
+        }
+        
+        function generateNoise(duration) {
+            const sampleRate = 44100;
+            const buffer = createAudioBuffer(sampleRate, duration);
+            
+            for (let channel = 0; channel < 2; channel++) {
+                const data = buffer.getChannelData(channel);
+                for (let i = 0; i < data.length; i++) {
+                    data[i] = (Math.random() * 2 - 1) * 0.1;
+                }
+            }
+            
+            downloadAudioBuffer(buffer, `noise_${duration}s.wav`);
+        }
+        
+        function downloadAudioBuffer(buffer, filename) {
+            // Convert to WAV format
+            const wav = audioBufferToWav(buffer);
+            const blob = new Blob([wav], { type: 'audio/wav' });
+            
+            // Create download link
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.textContent = `Download ${filename}`;
+            a.style.display = 'block';
+            a.style.margin = '10px 0';
+            
+            document.getElementById('downloads').appendChild(a);
+            a.click();
+        }
+        
+        function audioBufferToWav(buffer) {
+            const length = buffer.length;
+            const sampleRate = buffer.sampleRate;
+            const arrayBuffer = new ArrayBuffer(44 + length * 4);
+            const view = new DataView(arrayBuffer);
+            
+            // WAV header
+            const writeString = (offset, string) => {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+            
+            writeString(0, 'RIFF');
+            view.setUint32(4, 36 + length * 4, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 2, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 4, true);
+            view.setUint16(32, 4, true);
+            view.setUint16(34, 16, true);
+            writeString(36, 'data');
+            view.setUint32(40, length * 4, true);
+            
+            // Convert float samples to 16-bit PCM
+            let offset = 44;
+            for (let i = 0; i < length; i++) {
+                for (let channel = 0; channel < 2; channel++) {
+                    const sample = Math.max(-1, Math.min(1, buffer.getChannelData(channel)[i]));
+                    view.setInt16(offset, sample * 0x7FFF, true);
+                    offset += 2;
+                }
+            }
+            
+            return arrayBuffer;
+        }
+    </script>
+</body>
+</html>
